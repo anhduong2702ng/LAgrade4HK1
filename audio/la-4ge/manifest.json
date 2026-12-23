@@ -1,0 +1,167 @@
+[
+  {
+    "id": "reading_p1__aria",
+    "baseId": "reading_p1",
+    "voiceKey": "aria",
+    "voice": "en-US-AriaNeural",
+    "label": "Aria (Nữ Mỹ kể chuyện biểu cảm)",
+    "file": "reading_p1__aria.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "reading_p1__emma",
+    "baseId": "reading_p1",
+    "voiceKey": "emma",
+    "voice": "en-US-EmmaNeural",
+    "label": "Emma (Nữ Mỹ tươi sáng, rõ âm)",
+    "file": "reading_p1__emma.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "reading_p1__andrew",
+    "baseId": "reading_p1",
+    "voiceKey": "andrew",
+    "voice": "en-US-AndrewNeural",
+    "label": "Andrew (Nam Mỹ trầm ấm, tự nhiên)",
+    "file": "reading_p1__andrew.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "writing_w1_tet__aria",
+    "baseId": "writing_w1_tet",
+    "voiceKey": "aria",
+    "voice": "en-US-AriaNeural",
+    "label": "Aria (Nữ Mỹ kể chuyện biểu cảm)",
+    "file": "writing_w1_tet__aria.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "writing_w1_tet__emma",
+    "baseId": "writing_w1_tet",
+    "voiceKey": "emma",
+    "voice": "en-US-EmmaNeural",
+    "label": "Emma (Nữ Mỹ tươi sáng, rõ âm)",
+    "file": "writing_w1_tet__emma.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "writing_w1_tet__andrew",
+    "baseId": "writing_w1_tet",
+    "voiceKey": "andrew",
+    "voice": "en-US-AndrewNeural",
+    "label": "Andrew (Nam Mỹ trầm ấm, tự nhiên)",
+    "file": "writing_w1_tet__andrew.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "writing_w1_midautumn__aria",
+    "baseId": "writing_w1_midautumn",
+    "voiceKey": "aria",
+    "voice": "en-US-AriaNeural",
+    "label": "Aria (Nữ Mỹ kể chuyện biểu cảm)",
+    "file": "writing_w1_midautumn__aria.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "writing_w1_midautumn__emma",
+    "baseId": "writing_w1_midautumn",
+    "voiceKey": "emma",
+    "voice": "en-US-EmmaNeural",
+    "label": "Emma (Nữ Mỹ tươi sáng, rõ âm)",
+    "file": "writing_w1_midautumn__emma.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "writing_w1_midautumn__andrew",
+    "baseId": "writing_w1_midautumn",
+    "voiceKey": "andrew",
+    "voice": "en-US-AndrewNeural",
+    "label": "Andrew (Nam Mỹ trầm ấm, tự nhiên)",
+    "file": "writing_w1_midautumn__andrew.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "writing_w1_christmas__aria",
+    "baseId": "writing_w1_christmas",
+    "voiceKey": "aria",
+    "voice": "en-US-AriaNeural",
+    "label": "Aria (Nữ Mỹ kể chuyện biểu cảm)",
+    "file": "writing_w1_christmas__aria.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "writing_w1_christmas__emma",
+    "baseId": "writing_w1_christmas",
+    "voiceKey": "emma",
+    "voice": "en-US-EmmaNeural",
+    "label": "Emma (Nữ Mỹ tươi sáng, rõ âm)",
+    "file": "writing_w1_christmas__emma.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "writing_w1_christmas__andrew",
+    "baseId": "writing_w1_christmas",
+    "voiceKey": "andrew",
+    "voice": "en-US-AndrewNeural",
+    "label": "Andrew (Nam Mỹ trầm ấm, tự nhiên)",
+    "file": "writing_w1_christmas__andrew.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "writing_w1_halloween__aria",
+    "baseId": "writing_w1_halloween",
+    "voiceKey": "aria",
+    "voice": "en-US-AriaNeural",
+    "label": "Aria (Nữ Mỹ kể chuyện biểu cảm)",
+    "file": "writing_w1_halloween__aria.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "writing_w1_halloween__emma",
+    "baseId": "writing_w1_halloween",
+    "voiceKey": "emma",
+    "voice": "en-US-EmmaNeural",
+    "label": "Emma (Nữ Mỹ tươi sáng, rõ âm)",
+    "file": "writing_w1_halloween__emma.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  },
+  {
+    "id": "writing_w1_halloween__andrew",
+    "baseId": "writing_w1_halloween",
+    "voiceKey": "andrew",
+    "voice": "en-US-AndrewNeural",
+    "label": "Andrew (Nam Mỹ trầm ấm, tự nhiên)",
+    "file": "writing_w1_halloween__andrew.mp3",
+    "engine": "edge",
+    "level": "CEFR B1",
+    "defaultRate": 1.05
+  }
+]

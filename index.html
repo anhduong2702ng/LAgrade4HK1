@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Language Arts Grade 4 (4GE) — Study Quest Revision Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+<div class="sticky-top-shell">
+<header class="hero-header">
+  <div class="hero-inner">
+    <div class="brand">
+      <div class="brand-orb" id="brandIcon">🚀</div>
+      <div>
+        <h1 id="brandTitle">Study Quest Studio</h1>
+        <p id="brandSub">Multi-Subject Interactive Revision Template</p>
+      </div>
+    </div>
+    <div class="hud-bar">
+      <select id="subjectSwitcher" class="subject-switcher" title="Chuyển môn học"></select>
+      <span class="hud-pill" id="rankBadge">🌱 Space Cadet</span>
+      <span class="hud-pill">
+        ⭐ <span id="xpVal">0</span> XP
+        <span class="xp-mini-track"><span class="xp-mini-fill" id="xpBarFill"></span></span>
+      </span>
+      <span class="hud-pill">🎯 <span id="scoreSummaryTop">0/0</span></span>
+      <button class="btn-font" data-fsize="14" title="Cỡ chữ nhỏ">A-</button>
+      <button class="btn-font active" data-fsize="16" title="Cỡ chữ chuẩn (mặc định)">A</button>
+      <button class="btn-font" data-fsize="19" title="Cỡ chữ to">A+</button>
+      <button class="btn-font" id="toggleSfxBtn" onclick="window.SQGames && SQGames.toggleSfx(this)" title="Bật / Tắt âm thanh hiệu ứng vui nhộn">🔔 SFX</button>
+      <button class="btn-keys" id="openKeysModalBtn" title="Cài đặt API Key Từ điển & Giọng Gemini">🔑 API Keys</button>
+      <button class="btn-github" id="openGithubModalBtn">📦 Xuất Audio (.zip)</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs-wrap">
+  <div class="tabs" id="mainTabs">
+    <button class="tab-btn active" data-tab="tab-worksheet" data-tkey="worksheet">📝 1. Đề Cương & Quiz</button>
+    <button class="tab-btn" data-tab="tab-knowledge" data-tkey="knowledge">💡 2. Kiến Thức</button>
+    <button class="tab-btn" data-tab="tab-vocab" data-tkey="vocab">📚 3. Kho Từ Vựng</button>
+    <button class="tab-btn" data-tab="tab-flashcards" data-tkey="flashcards">🃏 4. Flashcards</button>
+    <button class="tab-btn" data-tab="tab-dict" data-tkey="dict">📖 5. Từ Điển</button>
+    <button class="tab-btn" data-tab="tab-plan" data-tkey="plan">🚀 6. Lộ Trình</button>
+    <button class="tab-btn" data-tab="tab-report" data-tkey="report">🏆 7. Báo Cáo</button>
+  </div>
+</nav>
+</div>
+
+<main class="container">
+  <!-- TAB 1: WORKSHEET -->
+  <section id="tab-worksheet" class="panel active">
+    <div class="ws-layout">
+      <aside class="ws-sidebar">
+        <div class="ws-progress-wrap">
+          <div class="ws-progress-label"><span>Tiến độ môn học</span><span id="wsProgPct">0%</span></div>
+          <div class="ws-progress-track"><div class="ws-progress-fill" id="wsProgFill"></div></div>
+        </div>
+        <div class="ws-mode-bar">
+          <button class="ws-mode-btn active" id="modeFocusBtn">🎯 Tập Trung</button>
+          <button class="ws-mode-btn" id="modeAllBtn">📜 Xem Hết</button>
+        </div>
+        <div id="wsNavList"></div>
+        <hr style="border:none;border-top:1.5px solid #eef2ff;margin:14px 0;" />
+        <button class="btn btn-primary" id="gradeAllBtn" style="width:100%;justify-content:center;margin-bottom:8px;">✅ Chấm Toàn Bộ</button>
+        <button class="btn btn-outline btn-sm" id="gotoReportBtn" style="width:100%;justify-content:center;margin-bottom:8px;">🏆 Xem Sổ Tay Lỗi Sai</button>
+        <button class="btn btn-outline btn-sm" id="resetAnsBtn" style="width:100%;justify-content:center;color:#be123c;border-color:#fecdd3;">🧹 Làm lại từ đầu</button>
+      </aside>
+      <div class="ws-main" id="wsMainMount"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: KNOWLEDGE HUB -->
+  <section id="tab-knowledge" class="panel"></section>
+
+  <!-- TAB 3: VOCABULARY HUB (BY UNIT) -->
+  <section id="tab-vocab" class="panel"></section>
+
+  <!-- TAB 4: FLASHCARDS & WORD GAME ARCADE -->
+  <section id="tab-flashcards" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>🃏 Flashcards Ảnh Thật &amp; 🎮 Word Game Arcade (5 Chế Độ)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="fcFilter" class="sel"></select>
+          <span class="badge b-green" id="fcMasteryBadge" style="font-size:0.78rem;">✅ Đã thuộc: 0/80</span>
+        </div>
+      </div>
+      <div class="arcade-mode-bar" id="arcadeModeBar"></div>
+      <div id="fcMainArea">
+        <div style="text-align:center;font-size:0.86rem;color:var(--muted);font-weight:700;margin-top:6px;">
+          Thẻ <b id="fcIndex">1</b> / <b id="fcTotal">0</b> • Bấm vào thẻ để lật xem nghĩa &amp; ví dụ
+        </div>
+        <div class="fc-stage">
+          <div class="fc-card" id="fcCard">
+            <div class="fc-face fc-front">
+              <span class="badge b-blue" id="fcUnit">Unit</span>
+              <img id="fcPhoto" class="fc-real-photo" src="" alt="" onerror="this.style.display='none';document.getElementById('fcEmoji').style.display='block';" />
+              <div style="font-size:2.4rem;margin:6px 0;display:none;" id="fcEmoji">✨</div>
+              <div style="font-size:1.85rem;font-weight:900;color:#1e1b4b;" id="fcWord">Word</div>
+              <div class="ipa" style="font-size:1.04rem;margin-top:2px;" id="fcIpa"></div>
+              <div class="sio" style="font-size:0.95rem;margin-top:2px;" id="fcSio"></div>
+            </div>
+            <div class="fc-face fc-back">
+              <div style="font-size:1.45rem;font-weight:900;" id="fcMeaning"></div>
+              <p style="font-size:0.92rem;opacity:0.95;margin:10px 0;" id="fcDef"></p>
+              <div style="background:rgba(255,255,255,0.16);padding:10px 14px;border-radius:12px;font-size:0.9rem;font-weight:700;" id="fcExample"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px;">
+          <button class="btn btn-outline btn-sm" id="fcPrevBtn">⬅ Trước</button>
+          <button class="btn btn-primary btn-sm" id="fcSpeakBtn">🔊 Đọc chuẩn</button>
+          <button class="btn btn-teal btn-sm" id="fcSlowBtn">🐢 Chậm (0.72x)</button>
+          <button class="btn btn-amber btn-sm" id="fcMasterBtn">⬜ Đánh dấu Đã thuộc</button>
+          <button class="btn btn-purple btn-sm" id="fcLookupBtn">📖 Tra Từ Điển</button>
+          <button class="btn btn-outline btn-sm" id="fcNextBtn">Tiếp ➡</button>
+        </div>
+      </div>
+      <div id="arcadeHost" style="display:none;margin-top:12px;"></div>
+      <div id="matchGameArea" style="display:none;margin-top:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <b>⚡ Ghép Từ Siêu Tốc (Chọn 1 thuật ngữ + 1 nghĩa tương ứng)</b>
+          <button class="btn btn-primary btn-sm" id="newMatchBtn">🔄 Ván mới</button>
+        </div>
+        <div class="match-grid" id="matchGrid"></div>
+        <div id="matchMsg" style="margin-top:12px;font-weight:900;color:#15803d;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MERRIAM-WEBSTER DICTIONARY -->
+  <section id="tab-dict" class="panel">
+    <div class="card">
+      <div class="card-title"><span>📖 Từ Điển Merriam-Webster (API v3 + Kho Offline theo môn)</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:13px;">
+        <input type="password" id="mwKeyInput" class="inp-text" style="max-width:350px;" placeholder="Dán Merriam-Webster API Key..." />
+        <select id="mwTypeSelect" class="sel">
+          <option value="sd3" selected>Intermediate / Elementary (sd3 — Grade 4)</option>
+          <option value="collegiate">Collegiate Dictionary (v3)</option>
+        </select>
+        <button class="btn btn-teal" id="saveMwKeyBtn">💾 Lưu &amp; Tải lại giọng Từ điển</button>
+      </div>
+      <div id="tabMwStatus" style="font-size:0.84rem;font-weight:800;color:#0f766e;margin-bottom:10px;min-height:20px;"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:9px;">
+        <input type="text" id="dictSearchInput" class="inp-text" placeholder="Nhập từ cần tra..." />
+        <button class="btn btn-primary" id="dictSearchBtn">🔍 Tra từ</button>
+      </div>
+      <div id="dictResult" style="margin-top:18px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: STUDY PLAN -->
+  <section id="tab-plan" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>🚀 Lộ Trình Ôn Tập 7 Ngày (Chuẩn Khoa Học Cho Học Sinh 9 Tuổi)</span>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+          <span class="badge b-rose" style="font-size:1.05rem;padding:6px 14px;" id="timerDisplay">20:00</span>
+          <button class="btn btn-primary btn-sm" id="timerStartBtn">▶ Bắt đầu 20p</button>
+          <button class="btn btn-teal btn-sm" id="timerBreakBtn" title="Nghỉ vận động 5 phút (uống nước, vươn vai)">🧘 Nghỉ 5p</button>
+          <button class="btn btn-outline btn-sm" id="timerResetBtn">↺ Reset 20p</button>
+        </div>
+      </div>
+      <div id="planScienceBanner"></div>
+      <table class="nice">
+        <thead><tr><th style="width:52px;text-align:center;">Xong</th><th style="width:105px;">Ngày</th><th style="width:92px;">Thời lượng</th><th>Kế hoạch từng bước &amp; Mục tiêu trí nhớ</th><th style="width:155px;">Vào học ngay</th></tr></thead>
+        <tbody id="planTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 6: REPORT -->
+  <section id="tab-report" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>🏆 Bảng Điểm Tổng Hợp & Sổ Tay Sửa Lỗi</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="SQEngine.gradeAll()">🔄 Cập nhật điểm</button>
+          <button class="btn btn-outline" onclick="window.print()">🖨️ In kết quả</button>
+        </div>
+      </div>
+      <div id="scoreSummaryBox" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:18px;"></div>
+      <h3 style="margin:12px 0 10px;color:#be123c;">📌 Danh Sách Các Câu Làm Sai</h3>
+      <div id="mistakeList"></div>
+    </div>
+  </section>
+</main>
+
+<button id="backToQBtn">⬅ Quay lại câu vừa làm</button>
+<div id="savedToast" class="saved-toast"></div>
+
+<!-- MODAL: UNIFIED API KEYS (MERRIAM-WEBSTER + GEMINI) -->
+<div class="modal-bg" id="keysModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;color:#1e1b4b;font-size:1.25rem;">🔑 Cài Đặt API Key (Từ Điển Merriam-Webster &amp; Giọng Gemini)</h2>
+      <button class="btn btn-outline btn-sm" id="closeKeysModalBtn">✖ Đóng</button>
+    </div>
+    <div class="rule-card" style="margin-bottom:14px;border-color:#99f6e4;background:#f0fdfa;">
+      <div style="font-weight:900;color:#0f766e;margin-bottom:6px;">📖 1. Merriam-Webster Dictionary API Key (Phát âm chuẩn từ điển cho TOÀN BỘ từ mới)</div>
+      <p style="font-size:0.84rem;color:#334155;margin:0 0 10px;">
+        Sau khi dán Key và bấm <b>Lưu &amp; Tải lại giọng Từ điển</b>, tất cả nút 🔊 từ mới (Phonics, Mindmap, Vocab, Flashcards) sẽ tự động phát bằng <b>link audio gốc từ Merriam-Webster</b>!
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <input type="password" id="hdrMwKey" class="inp-text" style="max-width:320px;" placeholder="Dán Merriam-Webster API Key..." />
+        <select id="hdrMwType" class="sel">
+          <option value="sd3" selected>Intermediate / Elementary (sd3 — Grade 4)</option>
+          <option value="collegiate">Collegiate Dictionary (v3)</option>
+        </select>
+        <button class="btn btn-teal btn-sm" id="hdrSaveMwBtn">💾 Lưu &amp; Tải lại giọng Từ điển</button>
+      </div>
+      <div id="hdrMwStatus" style="font-size:0.82rem;font-weight:800;color:#0f766e;margin-top:8px;min-height:20px;"></div>
+    </div>
+
+    <div class="rule-card" style="border-color:#c4b5fd;background:#faf5ff;">
+      <div style="font-weight:900;color:#6d28d9;margin-bottom:6px;">🎙️ 2. Gemini API Key (Giọng đọc chuẩn cho Bài mẫu Writing &amp; Bài đọc Reading)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <input type="password" id="hdrGeminiKey" class="inp-text" style="max-width:300px;" placeholder="AIza..." />
+        <select id="hdrGeminiVoice" class="sel">
+          <option value="Aoede">Aoede (Nữ ấm áp)</option>
+          <option value="Kore">Kore (Nữ tự nhiên)</option>
+          <option value="Zephyr">Zephyr (Nữ trong trẻo)</option>
+          <option value="Leda">Leda (Nữ dịu dàng)</option>
+          <option value="Puck">Puck (Nam năng động)</option>
+          <option value="Fenrir">Fenrir (Nam trầm ấm)</option>
+        </select>
+        <button class="btn btn-purple btn-sm" id="hdrSaveGeminiBtn">💾 Lưu Gemini Key</button>
+      </div>
+      <div id="hdrGeminiStatus" style="font-size:0.82rem;font-weight:800;color:#6d28d9;margin-top:8px;min-height:20px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: AUDIO PACK EXPORTER -->
+<div class="modal-bg" id="githubModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;color:#1e1b4b;font-size:1.25rem;">📦 Xuất Gói File Nghe Offline (.wav) cho GitHub Pages</h2>
+      <button class="btn btn-outline btn-sm" id="closeGithubModalBtn">✖ Đóng</button>
+    </div>
+    <p style="font-size:0.88rem;color:#334155;">
+      Sinh toàn bộ file âm thanh <code>.wav</code> bằng <b>Gemini Native TTS</b> cho môn đang chọn và tải về file <code>.zip</code> chứa thư mục <code>audio/</code>. Copy thư mục <code>audio/</code> vào repo GitHub Pages và bật <code>window.SQ_USE_LOCAL_AUDIO = true</code> để cả lớp nghe không cần API Key!
+    </p>
+    <div class="rule-card" style="margin-bottom:12px;">
+      <label style="font-weight:800;display:block;margin-bottom:6px;">1. Gemini API Key:</label>
+      <input type="password" id="ghGeminiKey" class="inp-text" style="max-width:100%;" placeholder="AIza..." />
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;">
+        <label style="font-weight:800;">Giọng đọc:</label>
+        <select id="ghVoice" class="sel">
+          <option value="Aoede">Aoede (Nữ ấm áp)</option>
+          <option value="Kore">Kore (Nữ tự nhiên)</option>
+          <option value="Zephyr">Zephyr (Nữ trong trẻo)</option>
+          <option value="Puck">Puck (Nam năng động)</option>
+        </select>
+        <label style="font-weight:800;">Model:</label>
+        <select id="ghModel" class="sel">
+          <option value="gemini-2.5-flash-preview-tts">gemini-2.5-flash-preview-tts (Nhanh)</option>
+          <option value="gemini-2.5-pro-preview-tts">gemini-2.5-pro-preview-tts (Cao cấp)</option>
+        </select>
+      </div>
+    </div>
+    <div class="rule-card" style="margin-bottom:12px;">
+      <b>2. Chọn nhóm âm thanh muốn tạo:</b>
+      <div style="display:grid;grid-template-columns:1fr;gap:7px;margin-top:9px;font-size:0.9rem;">
+        <label><input type="checkbox" id="optAudioList" checked /> 🎧 Bài nghe Listening</label>
+        <label><input type="checkbox" id="optAudioPhonics" checked /> 🔊 Từ khóa trọng tâm / Phonics</label>
+        <label><input type="checkbox" id="optAudioWriting" checked /> ✍️ Bài mẫu Writing & Speaking</label>
+        <label><input type="checkbox" id="optAudioFlash" /> 🃏 Toàn bộ Flashcards của môn này</label>
+      </div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="ghProgFill"></div></div>
+    <div id="ghStatus" style="font-size:0.86rem;font-weight:800;color:#3730a3;min-height:24px;">Sẵn sàng tạo gói audio.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn btn-primary" id="startGithubExportBtn">🚀 Tạo Audio & Tải ZIP</button>
+    </div>
+  </div>
+</div>
+
+<!-- Đổi thành true sau khi copy thư mục audio/*.wav vào dự án -->
+<script>window.SQ_USE_LOCAL_AUDIO = true;</script>
+
+<!-- Core Modules -->
+<script src="./js/audio.js"></script>
+<script src="./js/exporter.js"></script>
+<script src="./js/games.js"></script>
+
+<!-- Subject Pack -->
+<script src="./data/subjects/la-4ge.js"></script>
+<script src="./data/registry.js"></script>
+
+<!-- App Engine -->
+<script src="./js/engine.js"></script>
+</body>
+</html>
